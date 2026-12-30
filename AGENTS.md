@@ -42,8 +42,11 @@
   a wrapped subcommand for a given operation (for example issue state change),
   use its sanctioned `api` passthrough with an explicit REST call; do not shell
   out to a plain `gh` for that step. If an issue was accidentally authored under
-  a personal identity, do not transfer or edit authorship: close the copy with a
-  short note and recreate it through the helper, linking the successor.
+  a personal identity, do not transfer or edit authorship. With the maintainer's
+  approval, recreate it through the helper first, then close the copy with a
+  short note linking the successor. This is only for identity-fix recreation;
+  the usual rule that tickets close after the related pull request is closed or
+  merged still applies.
 - Check for automatic/current-head review first. Missing manual-trigger
   authorization blocks only a needed manual request, not an already running
   or completed automatic review. If a request is needed but unavailable, report
