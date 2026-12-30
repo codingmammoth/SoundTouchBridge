@@ -199,7 +199,32 @@ Reviews and summary comments name the commit reviewed. Confirm that SHA matches 
 
 For top-level finding comments, look for commit evidence in the linked file URLs or nearby bot output. If a finding cannot be reconciled to the current head, do not ignore it and do not automatically attribute it to the current round; inspect the timeline and answer with the correlation decision.
 
-## Waiting
+## Scheduled Claude Review
+
+Claude's recurring task checks ready PRs and changed heads every 30 minutes.
+Use the configured Claude reviewer identity for the runner, currently
+`cm-claude-enterprise[bot]` on Enterprise.
+
+1. Record the full head SHA and when that head first became reviewable. Start
+   the two-hour window when the PR opens as Ready, is marked Ready, or receives
+   a new head while Ready. A new reviewable head starts a fresh window. Continue
+   Codex Code Review and local or GitHub checks during the wait.
+2. Check paginated GitHub reviews and PR conversation for the configured
+   reviewer's scheduled result. Its body must include
+   `<!-- cm-claude-review head=<full head SHA> -->` with the exact current SHA.
+   For a submitted GitHub review, also verify the review's commit. Reuse an
+   existing scheduled review if the same commit becomes Ready again. Read
+   inline threads and earlier reviews for findings that still apply. Fix
+   actionable findings, explain findings that do not apply, and link a
+   follow-up for separate work.
+3. At the two-hour deadline, re-read the head and review results. If Claude's
+   current-head review is missing, report that outcome, the head, and the
+   available verification to Jelle for the merge decision. Silence adds no
+   approval. Include any Claude review that arrives before handoff. The
+   deadline applies to waiting for Claude. Resolve actionable findings and
+   satisfy the Codex and GitHub handoff requirements before recommending merge.
+
+## Waiting For Codex
 
 Wait a reasonable amount of time for the review to start and finish. Do not wait indefinitely.
 

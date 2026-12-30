@@ -200,8 +200,15 @@ formal approval; missing approval stays blocked as described in the review loop.
 When a PR is opened, request `@codex review` on the PR and wait for the
 automated review to finish. Address relevant notes with normal follow-up commits
 and request `@codex review` again after each follow-up push unless automatic
-reviews are enabled. See `docs/agent-pr-review-loop.md` for the full reviewer
-result-reading procedure.
+reviews are enabled.
+
+Run validation and Codex Code Review alongside the scheduled Claude review.
+Give Claude up to two hours for each reviewable head, starting a fresh window
+for a new head while the PR is Ready. Review Claude's findings before handoff.
+If the scheduled current-head result is missing at the deadline, report it to
+Jelle for the merge decision; silence is not approval. Existing Codex and
+GitHub requirements still apply. See the [review runbook](docs/agent-pr-review-loop.md),
+including its scheduled Claude procedure, for result verification and escalation.
 
 Before publishing:
 

@@ -236,9 +236,15 @@ The app should remain clearly unofficial and not affiliated with Bose. Prefer
 compatibility wording such as "for Bose SoundTouch" where needed.
 ## Agent PR Review Loop
 
-This loop applies to any coding agent working in this repository. **The authoring agent** is whichever agent prepared the branch; **the reviewer** is the Codex review bot invoked by an `@codex review` comment. They are frequently different tools.
+This loop applies to any coding agent working in this repository. Codex Code
+Review and the scheduled Claude review run alongside the author's validation.
 
-After pushing the branch and opening the pull request against the intended base branch for the work (normally the repository default branch; use an approved stacked or deployment branch when repo instructions require it), request `@codex review` unless automatic Codex review has already started for the current head.
+After pushing the branch and opening a reviewable pull request against its
+intended base, request `@codex review` unless automatic Codex Code Review has
+already started for the current head. Give Claude up to two hours on each
+reviewable head. Review Claude's findings before handoff. If Claude has not
+responded by the deadline, report that to Jelle for the merge decision. The
+Codex handoff requirements and required GitHub checks still apply.
 
 - Read `docs/agent-pr-review-loop.md` before your first review request on a PR. It documents the result shapes, GitHub surfaces, correlation and pagination steps needed to read reviewer output correctly.
 - Verify each finding against the source before acting on it. If a finding does not hold, answer it with the evidence rather than implementing it.
