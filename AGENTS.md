@@ -37,6 +37,16 @@
   the normal selected identity. Without an App configuration, the existing
   authorized account may request review after actor verification; no special
   App or trigger helper is required for those contributors.
+- Issue writes (create, comment, edit, state changes such as close/reopen) also
+  route through the configured helper in App mode. When a helper does not expose
+  a wrapped subcommand for a given operation (for example issue state change),
+  use its sanctioned `api` passthrough with an explicit REST call; do not shell
+  out to a plain `gh` for that step. If an issue was accidentally authored under
+  a personal identity, do not transfer or edit authorship. With the maintainer's
+  approval, recreate it through the helper first, then close the copy with a
+  short note linking the successor. This is only for identity-fix recreation;
+  the usual rule that tickets close after the related pull request is closed or
+  merged still applies.
 - Check for automatic/current-head review first. Missing manual-trigger
   authorization blocks only a needed manual request, not an already running
   or completed automatic review. If a request is needed but unavailable, report
