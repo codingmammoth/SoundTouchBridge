@@ -160,5 +160,12 @@ of checks and formal approval; absent signals are not approval.
 Changes are handled through focused GitHub issues and pull requests. When a PR
 is opened, request `@codex review`, wait for the automated review, address
 relevant notes with normal follow-up commits, and request review again after
-each follow-up push unless automatic reviews are enabled. The detailed result
-reading procedure lives in `docs/agent-pr-review-loop.md`.
+each follow-up push unless automatic reviews are enabled.
+
+Validation and Codex Code Review continue in parallel with the scheduled Claude
+review. Give Claude up to two hours for each reviewable head; a new head while
+the PR is Ready starts a fresh window. Review Claude's findings before handoff.
+If its scheduled current-head result is missing at the deadline, report that to
+Jelle for the merge decision. Silence is not approval, and existing Codex and
+GitHub requirements still apply. The [review runbook](docs/agent-pr-review-loop.md)
+details the scheduled Claude procedure and how to verify every review result.
